@@ -94,8 +94,11 @@ def header(active: str = "") -> str:
         ("privacy", "/privacy/", "Privacy"),
     ]
     nav_links = "".join(
-        f'<a href="{site_path(path)}"'
-        f'{" aria-current=\"page\"" if active == key else ""}>{label}</a>'
+        '<a href="{}"{}>{}</a>'.format(
+            site_path(path),
+            ' aria-current="page"' if active == key else "",
+            label,
+        )
         for key, path, label in links
     )
     return f"""
